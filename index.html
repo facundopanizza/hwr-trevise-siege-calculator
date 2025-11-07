@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treviso Siege Battle Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 100%);
+            color: #e8d5b7;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, #3d2817 0%, #2a1810 100%);
+            border: 3px solid #8b6914;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4af37;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            font-weight: bold;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b8936c;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .input-section {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #6b4423;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        label {
+            display: block;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            background: #1a0f08;
+            border: 2px solid #8b6914;
+            border-radius: 5px;
+            color: #e8d5b7;
+            font-size: 1.2em;
+            font-family: 'Georgia', serif;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            color: #e8d5b7;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+
+        .results-section {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #6b4423;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(to bottom, #6b4423 0%, #4a2c1a 100%);
+            color: #d4af37;
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #8b6914;
+            font-size: 0.95em;
+        }
+
+        td {
+            padding: 12px 10px;
+            text-align: center;
+            border: 1px solid #4a2c1a;
+            font-size: 0.9em;
+        }
+
+        tr:hover {
+            background: rgba(139, 105, 20, 0.1);
+        }
+
+        .outcome-excellent { color: #4caf50; font-weight: bold; }
+        .outcome-good { color: #8bc34a; }
+        .outcome-average { color: #ffc107; }
+        .outcome-bad { color: #ff9800; }
+        .outcome-horrible { color: #f44336; font-weight: bold; }
+
+        .recommendation {
+            font-size: 1.2em;
+        }
+
+        .stars-3 { color: #d4af37; }
+        .stars-2 { color: #c0c0c0; }
+        .stars-1 { color: #cd7f32; }
+        .stars-0 { color: #666; }
+
+        .info-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid #8b6914;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .info-box h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .info-box p {
+            line-height: 1.8;
+            color: #e8d5b7;
+            margin-bottom: 10px;
+        }
+
+        .formula {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #4caf50;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .warning {
+            color: #ff9800;
+            font-weight: bold;
+            background: rgba(255, 152, 0, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8em; }
+            .input-row { flex-direction: column; }
+            table { font-size: 0.8em; }
+            th, td { padding: 8px 5px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚔️ Treviso Siege Battle Calculator ⚔️</h1>
+        <div class="subtitle">Heads Will Roll: Reforged - Strategic Planning Tool</div>
+
+        <div class="input-section">
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="yourTroops">Your Troops:</label>
+                    <input type="number" id="yourTroops" value="89" min="6" max="200">
+                </div>
+                <div class="input-group">
+                    <label for="enemyTroops">Enemy Troops:</label>
+                    <input type="number" id="enemyTroops" value="74" min="1" max="200">
+                </div>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="siegeTactics">
+                <label for="siegeTactics" class="checkbox-label">
+                    📜 Siege Tactics Studied (+2 plan quality per session, halves planning time)
+                </label>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <table id="resultsTable">
+                <thead>
+                    <tr>
+                        <th>Plan Quality</th>
+                        <th>Planning Time<br>(days)</th>
+                        <th>Score Range</th>
+                        <th>Excellent<br>(≥95)</th>
+                        <th>Good<br>(≥85)</th>
+                        <th>Average<br>(≥60)</th>
+                        <th>Bad<br>(≥30)</th>
+                        <th>Horrible<br>(&lt;30)</th>
+                        <th>Avg. Your<br>Casualties</th>
+                        <th>Avg. Enemy<br>Kills</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-box">
+            <h3>📊 How It Works</h3>
+            <div class="formula">
+                Score = Random(0-100) + Your Troops + Plan Quality + Plan Modifier - Enemy Troops
+            </div>
+            <p><strong>Plan Modifiers:</strong></p>
+            <p>• Plan 0-4: Heavy penalties (-100 to -20)</p>
+            <p>• Plan 5: Neutral (0)</p>
+            <p>• Plan 6-10: Bonuses (+5 to +25)</p>
+            <p><strong>Outcome Thresholds:</strong></p>
+            <p>• <span class="outcome-excellent">Excellent (≥95)</span>: Best kill ratio, minimal losses</p>
+            <p>• <span class="outcome-good">Good (≥85)</span>: Strong victory</p>
+            <p>• <span class="outcome-average">Average (≥60)</span>: Acceptable results</p>
+            <p>• <span class="outcome-bad">Bad (≥30)</span>: Heavy losses</p>
+            <p>• <span class="outcome-horrible">Horrible (&lt;30)</span>: Catastrophic failure</p>
+            <div class="warning">
+                ⚠️ Minimum 6 troops required to attack. Planning quality resets to 0 after each attack.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game constants and formulas from script_dlc_4.rpy
+        const PLAN_MODIFIERS = {
+            0: -100, 1: -80, 2: -60, 3: -40, 4: -20,
+            5: 0, 6: 5, 7: 10, 8: 15, 9: 20, 10: 25
+        };
+
+        const SIMULATIONS = 10000;
+
+        function getPlanModifier(planQuality) {
+            return PLAN_MODIFIERS[planQuality] || 0;
+        }
+
+        function calculatePlanningTime(planQuality, hasSiegeTactics) {
+            if (planQuality === 0) return 0;
+            const sessionsNeeded = hasSiegeTactics ? Math.ceil(planQuality / 2) : planQuality;
+            return sessionsNeeded * 0.5;
+        }
+
+        function simulateBattle(yourTroops, enemyTroops, planQuality) {
+            const outcomes = { excellent: 0, good: 0, average: 0, bad: 0, horrible: 0 };
+            let totalYourCasualties = 0;
+            let totalEnemyKills = 0;
+
+            const planModifier = getPlanModifier(planQuality);
+
+            for (let i = 0; i < SIMULATIONS; i++) {
+                const randomRoll = Math.floor(Math.random() * 101); // 0-100
+                let score = randomRoll + yourTroops + planQuality + planModifier - enemyTroops;
+
+                let outcome;
+                if (score >= 95) outcome = 'excellent';
+                else if (score >= 85) outcome = 'good';
+                else if (score >= 60) outcome = 'average';
+                else if (score >= 30) outcome = 'bad';
+                else outcome = 'horrible';
+
+                outcomes[outcome]++;
+
+                // Calculate casualties based on outcome
+                let yourLosses, enemyKills;
+
+                switch(outcome) {
+                    case 'excellent':
+                        enemyKills = Math.min(Math.ceil(yourTroops / 3), 10, enemyTroops);
+                        yourLosses = Math.max(Math.ceil(yourTroops / 6), 1);
+                        yourLosses = Math.min(yourLosses, enemyKills * 5, yourTroops);
+                        break;
+                    case 'good':
+                        enemyKills = Math.min(Math.ceil(yourTroops / 5), 10, enemyTroops);
+                        yourLosses = Math.max(Math.ceil(yourTroops / 4), 1);
+                        yourLosses = Math.min(yourLosses, enemyKills * 7, yourTroops);
+                        break;
+                    case 'average':
+                        const divisor = Math.floor(Math.random() * 5) + 2; // 2-6
+                        enemyKills = Math.min(Math.ceil(yourTroops / divisor * 2), 13, enemyTroops);
+                        yourLosses = Math.ceil(yourTroops / divisor);
+                        yourLosses = Math.min(yourLosses, enemyKills * 10, yourTroops);
+                        break;
+                    case 'bad':
+                        enemyKills = Math.floor(Math.random() * 4) + 1; // 1-4
+                        enemyKills = Math.min(enemyKills, enemyTroops);
+                        yourLosses = Math.ceil(yourTroops / 2);
+                        yourLosses = Math.min(yourLosses, yourTroops);
+                        break;
+                    case 'horrible':
+                        enemyKills = Math.floor(Math.random() * 2); // 0-1
+                        enemyKills = Math.min(enemyKills, enemyTroops);
+                        yourLosses = Math.ceil(yourTroops * 0.8);
+                        yourLosses = Math.min(yourLosses, yourTroops);
+                        break;
+                }
+
+                totalYourCasualties += yourLosses;
+                totalEnemyKills += enemyKills;
+            }
+
+            return {
+                probabilities: {
+                    excellent: (outcomes.excellent / SIMULATIONS * 100).toFixed(1),
+                    good: (outcomes.good / SIMULATIONS * 100).toFixed(1),
+                    average: (outcomes.average / SIMULATIONS * 100).toFixed(1),
+                    bad: (outcomes.bad / SIMULATIONS * 100).toFixed(1),
+                    horrible: (outcomes.horrible / SIMULATIONS * 100).toFixed(1)
+                },
+                avgYourCasualties: Math.round(totalYourCasualties / SIMULATIONS),
+                avgEnemyKills: Math.round(totalEnemyKills / SIMULATIONS)
+            };
+        }
+
+        function getRecommendation(planQuality, probs, yourTroops) {
+            const excellent = parseFloat(probs.excellent);
+            const good = parseFloat(probs.good);
+            const horrible = parseFloat(probs.horrible);
+            const bad = parseFloat(probs.bad);
+
+            if (planQuality === 0) return { stars: 0, text: '💀' };
+            if (horrible > 30 || bad > 40) return { stars: 0, text: '⚠️' };
+            if (excellent + good >= 70) return { stars: 3, text: '⭐⭐⭐' };
+            if (excellent + good >= 50) return { stars: 2, text: '⭐⭐' };
+            if (excellent + good >= 30) return { stars: 1, text: '⭐' };
+            return { stars: 0, text: '~' };
+        }
+
+        function calculateScoreRange(yourTroops, enemyTroops, planQuality) {
+            const planModifier = getPlanModifier(planQuality);
+            const base = yourTroops + planQuality + planModifier - enemyTroops;
+            return {
+                min: base,
+                max: base + 100
+            };
+        }
+
+        function updateResults() {
+            const yourTroops = parseInt(document.getElementById('yourTroops').value) || 0;
+            const enemyTroops = parseInt(document.getElementById('enemyTroops').value) || 0;
+            const hasSiegeTactics = document.getElementById('siegeTactics').checked;
+
+            if (yourTroops < 6) {
+                document.getElementById('resultsBody').innerHTML =
+                    '<tr><td colspan="11" style="color: #f44336; font-weight: bold; padding: 30px;">⚠️ Minimum 6 troops required to attack!</td></tr>';
+                return;
+            }
+
+            const tbody = document.getElementById('resultsBody');
+            tbody.innerHTML = '';
+
+            for (let planQuality = 0; planQuality <= 10; planQuality++) {
+                const planningTime = calculatePlanningTime(planQuality, hasSiegeTactics);
+                const scoreRange = calculateScoreRange(yourTroops, enemyTroops, planQuality);
+                const results = simulateBattle(yourTroops, enemyTroops, planQuality);
+                const recommendation = getRecommendation(planQuality, results.probabilities, yourTroops);
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${planQuality}</strong></td>
+                    <td>${planningTime.toFixed(1)}d</td>
+                    <td>${scoreRange.min} to ${scoreRange.max}</td>
+                    <td class="outcome-excellent">${results.probabilities.excellent}%</td>
+                    <td class="outcome-good">${results.probabilities.good}%</td>
+                    <td class="outcome-average">${results.probabilities.average}%</td>
+                    <td class="outcome-bad">${results.probabilities.bad}%</td>
+                    <td class="outcome-horrible">${results.probabilities.horrible}%</td>
+                    <td>${results.avgYourCasualties}</td>
+                    <td>${results.avgEnemyKills}</td>
+                    <td class="recommendation stars-${recommendation.stars}">${recommendation.text}</td>
+                `;
+                tbody.appendChild(row);
+            }
+        }
+
+        // Event listeners
+        document.getElementById('yourTroops').addEventListener('input', updateResults);
+        document.getElementById('enemyTroops').addEventListener('input', updateResults);
+        document.getElementById('siegeTactics').addEventListener('change', updateResults);
+
+        // Initial calculation
+        updateResults();
+    </script>
+</body>
+</html>
